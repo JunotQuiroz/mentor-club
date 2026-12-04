@@ -1,0 +1,21 @@
+{
+  "name": "mentor-club",
+  "version": "1.0.0",
+  "description": "Mentor Club - Plataforma de mentores virtuales con inteligencia artificial. Proyecto Integrador M3 - Henry Full Stack.",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JunotQuiroz/mentor-club.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/JunotQuiroz/mentor-club/issues"
+  },
+  "homepage": "https://github.com/JunotQuiroz/mentor-club#readme",
+  "private": true
+}
