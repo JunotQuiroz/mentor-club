@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Mentor Club - Plataforma de mentores virtuales con inteligencia artificial.">
+
+    <title>Mentor Club</title>
+
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+<!-- Encabezado principal -->
+<header id="app-header" class="app-header">
+
+    <!-- Botón del menú móvil -->
+    <button id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Abrir menú de navegación"
+            aria-controls="sidebar"
+            hidden>
+        ☰
+    </button>
+
+<!-- Identidad de Mentor Club -->
+<div class="brand">
+    <h1 class="brand-name">
+        <img
+            src="../assets/images/mentor-club-logo.png"
+            alt="Logo Mentor Club"
+            class="brand-logo"
+            width="180"
+        >
+    </h1>
+</div>
+
+
+</header>
+
+    <!-- Estructura de la aplicación -->
+    <div id="app-layout">
+
+<!-- Menú de navegación -->
+<nav id="sidebar"
+     class="sidebar"
+     aria-label="Navegación principal">
+
+    <div class="nav-group">
+
+        <h2 class="nav-title">Principal</h2>
+
+        <ul class="nav-list">
+
+            <li class="nav-item">
+                <a href="/home"
+                   class="nav-link active"
+                   data-route="/home"
+                   aria-current="page">
+                    Dashboard
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="/chat"
+                   class="nav-link"
+                   data-route="/chat">
+                    Asesorías
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="/about"
+                   class="nav-link"
+                   data-route="/about">
+                    Somos
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+<!-- Contenido principal -->
+<main id="app-content">
+
+    <!-- Vista Dashboard -->
+    <section id="home-view" class="home-view">
+
+        <h2>Bienvenido a Mentor Club</h2>
+
+        <p>
+            Selecciona un mentor virtual y comienza
+            una conversación con inteligencia artificial.
+        </p>
+
+        <!-- Galería de mentores -->
+        <div id="mentors-grid" class="mentors-grid">
+
+            <!-- Tarjeta de Elon Musk -->
+            <article class="mentor-card">
+
+                <!-- Logotipos empresariales -->
+                <div class="company-logos">
+
+                    <img
+                        src="../assets/images/companies/tesla.webp"
+                        alt="Tesla"
+                        class="company-logo"
+                        width="35"
+                    >
+
+                    <img
+                        src="../assets/images/companies/spacex.svg"
+                        alt="SpaceX"
+                        class="company-logo"
+                        width="35"
+                    >
+
+                    <img
+                        src="../assets/images/companies/neuralink.png"
+                        alt="Neuralink"
+                        class="company-logo"
+                        width="35"
+                    >
+
+                    <img
+                        src="../assets/images/companies/the-boring-company.webp"
+                        alt="The Boring Company"
+                        class="company-logo"
+                        width="35"
+                    >
+
+                </div>
+
+                <!-- Fotografía del mentor -->
+                <img
+                    src="../assets/images/mentors/elon-musk.jpg"
+                    alt="Elon Musk"
+                    class="mentor-photo"
+                    width="120"
+                >
+
+                <!-- Información del mentor -->
+                <h3 class="mentor-name">Elon Musk</h3>
+
+                <p class="mentor-description">
+                    Innovación, tecnología y negocios
+                </p>
+
+                <p class="mentor-status">
+                    Mentor virtual IA
+                </p>
+
+                <!-- Acceso a la conversación -->
+                <button
+                    type="button"
+                    class="mentor-button"
+                    data-mentor-id="elon-musk"
+                    disabled
+                >
+                    Iniciar asesoría
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+<!-- Vista de asesorías -->
+<section id="chat-view" class="chat-view">
+
+    <h2>Asesorías</h2>
+
+    <!-- Pestañas de navegación -->
+    <div class="mentor-tabs">
+
+        <button type="button"
+                class="tab-button active"
+                data-tab="chat"
+                disabled>
+            Chat
+        </button>
+
+        <button type="button"
+                class="tab-button"
+                data-tab="profile"
+                disabled>
+            Perfil
+        </button>
+
+    </div>
+
+    <!-- Contenedor de la asesoría -->
+    <div class="consultation-layout">
+
+        <!-- Panel del chat -->
+        <article id="chat-panel" class="chat-panel">
+
+            <!-- Encabezado del chat -->
+            <header class="chat-header">
+
+                <h3 id="chat-mentor-name">Elon Musk</h3>
+
+                <p class="chat-status">
+                    Mentor virtual · Simulación IA
+                </p>
+
+            </header>
+
+            <!-- Historial de mensajes -->
+            <div id="chat-messages"
+                 class="chat-messages"
+                 role="log"
+                 aria-label="Conversación"
+                 aria-live="polite">
+
+                <!-- Mensaje del usuario -->
+                <div class="message message-user">
+                    <p class="message-author">Tú</p>
+
+                    <p>
+                        ¿Cómo puedo iniciar una startup
+                        de inteligencia artificial?
+                    </p>
+
+                </div>
+
+                <!-- Mensaje del mentor -->
+                <div class="message message-mentor">
+
+                    <img
+                        src="../assets/images/mentors/elon-musk.jpg"
+                        alt=""
+                        class="message-avatar"
+                        width="40"
+                    >
+
+                    <div class="message-content">
+                        <p class="message-author">Elon Musk · Simulación IA</p>
+
+                        <p>
+                            Comienza identificando un problema
+                            concreto que la tecnología pueda resolver.
+                            Después, valida tu idea con clientes
+                            potenciales.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Indicador de escritura -->
+            <p id="typing-indicator"
+               class="typing-indicator"
+               role="status"
+               hidden>
+                Escribiendo...
+            </p>
+
+            <!-- Mensajes de error -->
+            <p id="chat-error"
+               class="chat-error"
+               role="alert"
+               hidden>
+            </p>
+
+            <!-- Preguntas sugeridas -->
+            <div class="suggested-questions">
+
+                <button type="button"
+                        class="suggestion-button"
+                        disabled>
+                    ¿Cómo consigo inversión?
+                </button>
+
+                <button type="button"
+                        class="suggestion-button"
+                        disabled>
+                    ¿Cómo valido mi idea?
+                </button>
+
+            </div>
+
+            <!-- Formulario de mensajes -->
+            <form id="chat-form" class="chat-form">
+
+                <label for="message-input">
+                    Tu mensaje
+                </label>
+
+                <input
+                    type="text"
+                    id="message-input"
+                    name="message"
+                    placeholder="Escribe un mensaje..."
+                    autocomplete="off"
+                    required
+                    disabled
+                >
+
+                <button type="submit"
+                        id="send-button"
+                        class="send-button"
+                        disabled>
+                    Enviar
+                </button>
+
+            </form>
+
+        </article>
+
+
+<!-- Panel del perfil del mentor -->
+<article id="profile-panel" class="profile-panel">
+
+    <!-- Trayectoria del mentor -->
+    <section class="profile-card">
+
+        <h3>Trayectoria</h3>
+
+        <div class="profile-identity">
+
+            <img
+                src="../assets/images/mentors/elon-musk.jpg"
+                alt="Elon Musk"
+                class="profile-photo"
+                width="100"
+            >
+
+            <div class="profile-info">
+
+                <h4 id="profile-mentor-name">Elon Musk</h4>
+
+                <p class="profile-status">
+                    Mentor virtual IA
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Descripción del mentor -->
+        <p id="profile-description"
+           class="profile-description">
+
+            Simulación educativa inspirada en su
+            trayectoria empresarial, con un enfoque
+            en innovación tecnológica, ingeniería
+            y emprendimiento.
+
+        </p>
+
+        <!-- Especialidades -->
+        <ul id="profile-specialties"
+            class="profile-specialties">
+
+            <li class="specialty-tag">Innovación</li>
+
+            <li class="specialty-tag">Tecnología</li>
+
+            <li class="specialty-tag">Negocios</li>
+
+        </ul>
+
+        <!-- Empresas asociadas -->
+        <h4>Empresas asociadas</h4>
+
+        <div id="profile-companies"
+             class="profile-companies">
+
+            <div class="company-item">
+
+                <img
+                    src="../assets/images/companies/tesla.webp"
+                    alt=""
+                    width="60"
+                >
+
+                <p>Tesla</p>
+
+            </div>
+
+            <div class="company-item">
+
+                <img
+                    src="../assets/images/companies/spacex.svg"
+                    alt=""
+                    width="60"
+                >
+
+                <p>SpaceX</p>
+
+            </div>
+
+            <div class="company-item">
+
+                <img
+                    src="../assets/images/companies/neuralink.png"
+                    alt=""
+                    width="60"
+                >
+
+                <p>Neuralink</p>
+
+            </div>
+
+            <div class="company-item">
+
+                <img
+                    src="../assets/images/companies/the-boring-company.webp"
+                    alt=""
+                    width="60"
+                >
+
+                <p>The Boring Company</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Información bursátil -->
+    <section id="stock-panel" class="stock-panel">
+
+        <h3>Valor de acciones</h3>
+
+        <label for="company-select">
+            Seleccionar empresa
+        </label>
+
+        <select id="company-select"
+                class="company-select"
+                disabled>
+
+            <option value="TSLA">Tesla Inc.</option>
+
+        </select>
+
+        <p id="stock-symbol" class="stock-symbol">
+            TSLA
+        </p>
+
+        <p id="stock-price" class="stock-price">
+            — USD
+        </p>
+
+        <p id="stock-change" class="stock-change">
+            Sin datos disponibles
+        </p>
+
+        <!-- Contenedor de la futura gráfica -->
+        <div id="stock-chart" class="stock-chart">
+
+            <p>Información bursátil pendiente.</p>
+
+        </div>
+
+    </section>
+
+</article>
+
+    </div>
+
+</section>
+
+
+<!-- Vista Somos -->
+<section id="about-view" class="about-view">
+
+    <h2>Somos</h2>
+
+    <!-- Presentación de Mentor Club -->
+    <article class="about-intro">
+
+        <img
+            src="../assets/images/mentor-club-logo.png"
+            alt="Mentor Club"
+            class="about-logo"
+            width="180"
+        >
+
+        <h3>El conocimiento transforma ideas.</h3>
+
+        <p>
+            Una nueva forma de aprender, emprender
+            y desarrollar ideas mediante inteligencia
+            artificial.
+        </p>
+
+    </article>
+
+    <!-- Propósito de la plataforma -->
+    <article class="about-card">
+
+        <h3>¿Quiénes somos?</h3>
+
+        <p>
+            Mentor Club es una plataforma de mentoría
+            virtual que busca acercar el conocimiento,
+            la innovación y el pensamiento empresarial
+            a estudiantes, profesionales y emprendedores.
+        </p>
+
+        <p>
+            Mediante inteligencia artificial, los usuarios
+            podrán explorar diferentes perspectivas,
+            desarrollar sus ideas y adquirir nuevos
+            conocimientos.
+        </p>
+
+    </article>
+
+    <!-- Pilares de Mentor Club -->
+    <section class="about-values">
+
+        <h3>Nuestros pilares</h3>
+
+        <div class="values-grid">
+
+            <article class="value-card">
+
+                <h4>Aprende</h4>
+
+                <p>
+                    Explora nuevos conocimientos
+                    y desarrolla tus habilidades.
+                </p>
+
+            </article>
+
+            <article class="value-card">
+
+                <h4>Innova</h4>
+
+                <p>
+                    Descubre nuevas perspectivas
+                    y soluciones para tus proyectos.
+                </p>
+
+            </article>
+
+            <article class="value-card">
+
+                <h4>Emprende</h4>
+
+                <p>
+                    Transforma tus ideas en
+                    oportunidades de negocio.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Tecnologías del proyecto -->
+    <article class="about-card">
+
+        <h3>Nuestra tecnología</h3>
+
+        <ul class="technology-list">
+
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>Google Gemini AI</li>
+            <li>Vercel Serverless Functions</li>
+            <li>Vitest</li>
+            <li>Git y GitHub</li>
+
+        </ul>
+
+    </article>
+
+    <!-- Información académica -->
+    <article class="about-card">
+
+        <h3>Proyecto académico</h3>
+
+        <p>
+            Mentor Club es una prueba de concepto
+            desarrollada como parte del Proyecto
+            Integrador del Módulo 3 del Bootcamp
+            Full Stack Web Development de Henry.
+        </p>
+
+        <p>2026 | Mentor Club</p>
+
+    </article>
+
+    <!-- Aviso sobre inteligencia artificial -->
+    <article class="about-card about-disclaimer">
+
+        <h3>Uso responsable de inteligencia artificial</h3>
+
+        <p>
+            Los mentores virtuales son simulaciones
+            educativas generadas mediante inteligencia
+            artificial.
+        </p>
+
+        <p>
+            Las conversaciones no representan
+            declaraciones reales de las personalidades
+            mencionadas ni implican su participación,
+            autorización o respaldo al proyecto.
+        </p>
+
+        <p>
+            Las respuestas pueden contener errores
+            y no sustituyen el asesoramiento
+            profesional especializado.
+        </p>
+
+    </article>
+
+</section>
+
+</main>
+
+
+    </div>
+
+    <!-- Pie de página -->
+    <footer id="app-footer">
+        <p>Mentor Club | 2026 MVP</p>
+    </footer>
+
+    <!-- JavaScript principal -->
+    <script type="module" src="./app.js"></script>
+
+</body>
+
+</html>
