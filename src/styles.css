@@ -1,0 +1,1598 @@
+
+
+/* 1. Variables globales */
+
+:root {
+
+    /* Colores principales */
+    --color-primary: #0274be;
+    --color-secondary: #FF6900;
+    --color-success: #00bf5b;
+    --color-error: #e41010;
+
+    /* Colores de conversación */
+    --color-chat-user: #56F611;
+
+    /* Colores de interfaz */
+    --color-background: #EDF0F3;
+    --color-surface: #FFFFFF;
+    --color-text: #161616;
+    --color-text-secondary: #626974;
+    --color-border: #DCE1E6;
+
+    /* Tipografía */
+    --font-family: Arial, Helvetica, sans-serif;
+
+    /* Espaciados */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Bordes redondeados */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 999px;
+
+    /* Sombras */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* 2. Reset y modelo de caja */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+
+/* 3. Estilos generales */
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-family);
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+
+/* 4. Tipografía */
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.3;
+    margin-bottom: var(--spacing-sm);
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.375rem;
+}
+
+h3 {
+    font-size: 1.125rem;
+}
+
+h4 {
+    font-size: 1rem;
+}
+
+p {
+    margin-bottom: var(--spacing-sm);
+}
+
+
+/* 5. Imágenes */
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+
+
+/* 6. Enlaces */
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* 7. Formularios y botones */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+    cursor: not-allowed;
+}
+
+
+/* 8. Accesibilidad */
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* 9. Contenido principal */
+
+#app-content {
+    min-width: 0;
+    padding: var(--spacing-md);
+}
+
+
+/* 10. Encabezado principal */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+
+/* Identidad de Mentor Club */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.brand-name {
+    margin: 0;
+}
+
+.brand-logo {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Botón hamburguesa */
+
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    background-color: transparent;
+    color: var(--color-text-secondary);
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-size: 1.5rem;
+}
+
+.menu-toggle:hover {
+    background-color: var(--color-background);
+}
+
+
+/* 11. Menú de navegación */
+
+.sidebar {
+    background-color: var(--color-surface);
+
+    padding: var(--spacing-sm)
+             var(--spacing-md);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+
+/* Título del grupo */
+
+.nav-title {
+    color: var(--color-text-secondary);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    margin-bottom: var(--spacing-sm);
+}
+
+
+/* Lista de navegación */
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* Enlaces del menú */
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: var(--spacing-sm);
+
+    color: var(--color-text);
+
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    border-radius: var(--radius-sm);
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+
+/* Estado hover */
+
+.nav-link:hover {
+    background-color: var(--color-background);
+    text-decoration: none;
+}
+
+
+/* Sección seleccionada */
+
+.nav-link.active {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+/* 12. Dashboard */
+
+.home-view {
+    margin-bottom: var(--spacing-xl);
+}
+
+.home-view > h2 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.home-view > p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+
+/* Galería de mentores */
+
+.mentors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+
+    align-items: stretch;
+}
+
+
+/* Tarjeta del mentor */
+
+.mentor-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Logotipos empresariales */
+
+.company-logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xs);
+
+    align-items: center;
+    justify-items: center;
+
+    width: 100%;
+    max-width: 160px;
+}
+
+.company-logo {
+    display: block;
+
+    width: 100%;
+    max-width: 60px;
+    height: 26px;
+
+    object-fit: contain;
+}
+
+
+/* Fotografía del mentor */
+
+.mentor-photo {
+    display: block;
+
+    width: 84px;
+    height: 84px;
+    max-width: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Información del mentor */
+
+.mentor-name {
+    font-size: 1rem;
+    font-weight: 700;
+
+    margin: 0;
+}
+
+.mentor-description {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+
+    margin: 0;
+}
+
+
+/* Identificación del mentor virtual */
+
+.mentor-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: var(--spacing-xs);
+
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+
+    margin: 0;
+}
+
+.mentor-status::before {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    background-color: var(--color-success);
+    border-radius: 50%;
+}
+
+/* Botón para iniciar una asesoría */
+
+.mentor-button {
+    width: 100%;
+    min-height: 44px;
+
+    margin-top: auto;
+    padding: var(--spacing-sm);
+
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    transition: background-color 0.2s ease;
+}
+
+.mentor-button:hover:not(:disabled) {
+    background-color: #015C98;
+}
+
+.mentor-button:disabled {
+    background-color: var(--color-border);
+    color: var(--color-text-secondary);
+
+    cursor: not-allowed;
+}
+
+/* 13. Vista de asesorías */
+
+.chat-view {
+    margin-bottom: var(--spacing-xl);
+}
+
+.consultation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+}
+
+
+/* Pestañas Chat y Perfil */
+
+.mentor-tabs {
+    display: flex;
+    gap: var(--spacing-xs);
+
+    padding: var(--spacing-xs);
+    margin-bottom: var(--spacing-md);
+
+    background-color: var(--color-border);
+    border-radius: var(--radius-full);
+}
+
+.tab-button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: var(--spacing-sm);
+
+    background-color: transparent;
+    color: var(--color-text-secondary);
+
+    border: none;
+    border-radius: var(--radius-full);
+
+    font-weight: 600;
+}
+
+.tab-button.active {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+
+/* Panel principal del chat */
+
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 440px;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+}
+
+
+/* Encabezado del chat */
+
+.chat-header {
+    padding: var(--spacing-md);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.chat-header h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.chat-status {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem;
+
+    margin: 0;
+}
+
+.chat-status::before {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    background-color: var(--color-success);
+    border-radius: 50%;
+}
+
+/* Historial de conversación */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: 220px;
+    max-height: 440px;
+
+    padding: var(--spacing-md);
+
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+/* Alineación inferior de la conversación */
+
+.chat-messages > :first-child {
+    margin-top: auto;
+}
+
+
+/* Evitar la compresión de los mensajes */
+
+.chat-messages > .message {
+    flex-shrink: 0;
+}
+
+
+/* Estilos generales de mensajes */
+
+.message {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.message p {
+    margin: 0;
+}
+
+.message .message-author {
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    margin-bottom: var(--spacing-xs);
+}
+
+
+/* Mensajes del usuario */
+
+.message-user {
+    align-self: flex-end;
+
+    width: fit-content;
+    max-width: 85%;
+
+    padding: var(--spacing-sm)
+             var(--spacing-md);
+
+    background-color: var(--color-chat-user);
+    color: var(--color-text);
+
+    border-radius: 16px 16px 4px 16px;
+}
+
+
+/* Mensajes del mentor */
+
+.message-mentor {
+    display: flex;
+    align-items: flex-start;
+
+    align-self: flex-start;
+    gap: var(--spacing-sm);
+
+    max-width: 100%;
+    min-width: 0;
+}
+
+.message-avatar {
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.message-content {
+    min-width: 0;
+
+    padding: var(--spacing-sm)
+             var(--spacing-md);
+
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    border-radius: 16px 16px 16px 4px;
+}
+
+.message-mentor .message-author {
+    color: var(--color-text-secondary);
+}
+
+
+/* Indicador de escritura */
+
+.typing-indicator {
+    padding: var(--spacing-sm)
+             var(--spacing-md);
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.8125rem;
+    font-style: italic;
+}
+
+
+/* Mensajes de error */
+
+.chat-error {
+    margin: var(--spacing-sm);
+    padding: var(--spacing-sm);
+
+    background-color: #FDECEC;
+    color: var(--color-error);
+
+    border-radius: var(--radius-sm);
+
+    font-size: 0.875rem;
+}
+
+/* Preguntas sugeridas */
+
+.suggested-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    padding: var(--spacing-sm)
+             var(--spacing-md);
+}
+
+.suggestion-button {
+    min-height: 44px;
+    max-width: 100%;
+
+    padding: var(--spacing-sm)
+             var(--spacing-md);
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-full);
+
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+}
+
+.suggestion-button:hover:not(:disabled) {
+    background-color: #FFF0E5;
+}
+
+.suggestion-button:disabled {
+    color: var(--color-text-secondary);
+}
+
+
+/* Formulario del chat */
+
+.chat-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--spacing-sm);
+
+    padding: var(--spacing-md);
+
+    border-top: 1px solid var(--color-border);
+}
+
+.chat-form label {
+    grid-column: 1 / -1;
+
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem;
+}
+
+
+/* Campo de escritura */
+
+#message-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: var(--spacing-sm)
+             var(--spacing-md);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    font-size: 0.875rem;
+}
+
+#message-input:disabled {
+    background-color: var(--color-background);
+}
+
+
+/* Botón de envío */
+
+.send-button {
+    min-width: 64px;
+    min-height: 44px;
+
+    padding: var(--spacing-sm);
+
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+
+    border: none;
+    border-radius: var(--radius-full);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.send-button:disabled {
+    background-color: var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+/* 14. Perfil del mentor */
+
+.profile-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    min-width: 0;
+}
+
+
+/* Tarjetas de perfil e información bursátil */
+
+.profile-card,
+.stock-panel {
+    min-width: 0;
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+}
+
+
+/* Identidad del mentor */
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    margin: var(--spacing-md) 0;
+}
+
+.profile-photo {
+    width: 80px;
+    height: 80px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+.profile-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-info h4 {
+    font-size: 1.125rem;
+
+    margin-bottom: var(--spacing-xs);
+}
+
+.profile-status {
+    display: inline-block;
+
+    padding: var(--spacing-xs)
+             var(--spacing-sm);
+
+    background-color: var(--color-success);
+    color: var(--color-text);
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.75rem;
+
+    margin: 0;
+}
+
+
+/* Trayectoria */
+
+.profile-description {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+
+    margin-bottom: var(--spacing-md);
+}
+
+
+/* Especialidades */
+
+.profile-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    list-style: none;
+
+    padding: 0;
+    margin: 0 0 var(--spacing-lg);
+}
+
+.specialty-tag {
+    padding: var(--spacing-xs)
+             var(--spacing-sm);
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.8125rem;
+    font-weight: 500;
+
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.specialty-tag:nth-child(3n + 2) {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.specialty-tag:nth-child(3n) {
+    background-color: var(--color-success);
+    color: var(--color-text);
+}
+
+
+/* Empresas asociadas */
+
+.profile-companies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+
+    margin-top: var(--spacing-md);
+}
+
+.company-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+
+    min-width: 0;
+    padding: var(--spacing-sm);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    text-align: center;
+}
+
+.company-item img {
+    width: 80px;
+    max-width: 100%;
+    height: 40px;
+
+    object-fit: contain;
+}
+
+.company-item p {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+
+    margin: 0;
+}
+
+/* 15. Información bursátil */
+
+.stock-panel label {
+    display: block;
+
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem;
+
+    margin-top: var(--spacing-sm);
+}
+
+
+/* Selector de empresa */
+
+.company-select {
+    width: 100%;
+    min-height: 44px;
+
+    padding: var(--spacing-sm);
+    margin: var(--spacing-sm) 0
+            var(--spacing-md);
+
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.875rem;
+}
+
+
+/* Símbolo bursátil */
+
+.stock-symbol {
+    color: var(--color-text-secondary);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    margin: 0;
+}
+
+
+/* Precio de la acción */
+
+.stock-price {
+    font-size: 2rem;
+    font-weight: 700;
+
+    margin-bottom: var(--spacing-xs);
+}
+
+
+/* Variación bursátil */
+
+.stock-change {
+    color: var(--color-text-secondary);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+
+/* Contenedor de la gráfica */
+
+.stock-chart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 160px;
+
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-md);
+
+    background-color: var(--color-background);
+
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+
+    text-align: center;
+}
+
+.stock-chart p {
+    color: var(--color-text-secondary);
+
+    font-size: 0.8125rem;
+
+    margin: 0;
+}
+
+/* 16. Sección Somos */
+
+.about-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    margin-bottom: var(--spacing-xl);
+}
+
+.about-view > h2 {
+    margin: 0;
+}
+
+
+/* Tarjetas de información */
+
+.about-intro,
+.about-card,
+.value-card {
+    min-width: 0;
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Presentación de Mentor Club */
+
+.about-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-lg)
+             var(--spacing-md);
+
+    text-align: center;
+}
+
+.about-logo {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+}
+
+.about-intro h3 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.about-intro p {
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+
+/* Contenido institucional */
+
+.about-card h3 {
+    margin-bottom: var(--spacing-md);
+}
+
+.about-card p {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.about-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Pilares de Mentor Club */
+
+.about-values > h3 {
+    margin-bottom: var(--spacing-md);
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+}
+
+
+/* Tarjetas de valores */
+
+.value-card {
+    border-left: 4px solid var(--color-primary);
+}
+
+.value-card:nth-child(2) {
+    border-left-color: var(--color-secondary);
+}
+
+.value-card:nth-child(3) {
+    border-left-color: var(--color-success);
+}
+
+.value-card h4 {
+    font-size: 1.125rem;
+}
+
+.value-card p {
+    color: var(--color-text-secondary);
+
+    font-size: 0.9375rem;
+
+    margin: 0;
+}
+
+/* Tecnologías del proyecto */
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+}
+
+.technology-list li {
+    max-width: 100%;
+
+    padding: var(--spacing-sm)
+             var(--spacing-md);
+
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.8125rem;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Aviso de uso responsable de IA */
+
+.about-disclaimer {
+    border-left: 4px solid var(--color-primary);
+}
+
+.about-disclaimer p {
+    color: var(--color-text-secondary);
+}
+
+
+/* 17. Pie de página */
+
+#app-footer {
+    padding: var(--spacing-md);
+
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+
+    border-top: 1px solid var(--color-border);
+
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+#app-footer p {
+    margin: 0;
+}
+
+/* ========================================
+   18. Diseño responsive - Tablet
+   Desde 768px
+   ======================================== */
+
+@media (min-width: 768px) {
+
+    /* Encabezado principal */
+
+    .app-header {
+        justify-content: flex-start;
+    }
+
+    .brand {
+        width: 168px;
+    }
+
+    .brand-logo {
+        width: 160px;
+    }
+
+
+    /* Distribución de la aplicación */
+
+    #app-layout {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        min-height: calc(100vh - 150px);
+    }
+
+
+    /* Menú lateral */
+
+    .sidebar {
+        padding: var(--spacing-md);
+
+        border-bottom: none;
+        border-right: 1px solid var(--color-border);
+    }
+
+    .nav-list {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: var(--spacing-sm);
+    }
+
+    .nav-item {
+        width: 100%;
+    }
+
+    .nav-link {
+        justify-content: flex-start;
+
+        padding: var(--spacing-sm)
+                 var(--spacing-md);
+
+        font-size: 0.9375rem;
+    }
+
+
+    /* Contenido principal */
+
+    #app-content {
+        padding: var(--spacing-lg);
+    }
+
+
+    /* Galería de mentores */
+
+    .mentors-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: var(--spacing-md);
+    }
+
+    .mentor-card {
+        padding: 12px;
+        gap: var(--spacing-md);
+    }
+
+    .mentor-photo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .mentor-name {
+        font-size: 1.125rem;
+    }
+
+    .mentor-description {
+        font-size: 0.875rem;
+    }
+
+    .company-logo {
+        height: 30px;
+    }
+
+
+    /* Panel de asesorías */
+
+    .chat-panel {
+        min-height: 500px;
+    }
+
+    .chat-messages {
+        min-height: 280px;
+        max-height: 480px;
+    }
+
+    .message-user {
+        max-width: 75%;
+    }
+
+    .message-mentor {
+        max-width: 90%;
+    }
+
+    .message {
+        font-size: 1rem;
+    }
+
+    .message-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+
+    /* Perfil del mentor */
+
+    .profile-photo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-info h4 {
+        font-size: 1.25rem;
+    }
+
+    .profile-card,
+    .stock-panel {
+        padding: var(--spacing-lg);
+    }
+
+    .stock-chart {
+        min-height: 220px;
+    }
+
+
+    /* Sección Somos */
+
+    .about-intro {
+        padding: var(--spacing-xl);
+    }
+
+    .about-intro h3 {
+        font-size: 1.75rem;
+    }
+
+    .about-intro p {
+        max-width: 600px;
+    }
+
+    .about-card {
+        padding: var(--spacing-lg);
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+/* ========================================
+   19. Diseño responsive - Desktop
+   Desde 1280px
+   ======================================== */
+
+@media (min-width: 1280px) {
+
+    /* Encabezado principal */
+
+    .brand {
+        width: 208px;
+    }
+
+    .brand-logo {
+        width: 180px;
+    }
+
+
+    /* Distribución de la aplicación */
+
+    #app-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+
+    /* Menú lateral */
+
+    .sidebar {
+        padding: var(--spacing-lg)
+                 var(--spacing-md);
+    }
+
+    .nav-link {
+        min-height: 48px;
+        font-size: 1rem;
+    }
+
+
+    /* Contenido principal */
+
+    #app-content {
+        padding: var(--spacing-xl);
+    }
+
+
+    /* Galería de mentores */
+
+    .mentors-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--spacing-md);
+    }
+
+    .mentor-card {
+        padding: var(--spacing-md);
+    }
+
+    .mentor-photo {
+        width: 112px;
+        height: 112px;
+    }
+
+    .mentor-name {
+        font-size: 1.125rem;
+    }
+
+    .mentor-description {
+        font-size: 0.875rem;
+    }
+
+    .mentor-button {
+        font-size: 0.875rem;
+    }
+
+    .company-logo {
+        height: 32px;
+    }
+
+}
+
+/* Distribución de asesorías en desktop */
+
+@media (min-width: 1280px) {
+
+    /* Ocultar pestañas en desktop */
+
+    .mentor-tabs {
+        display: none;
+    }
+
+
+    /* Perfil y chat en dos columnas */
+
+    .consultation-layout {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.15fr);
+
+        grid-template-areas:
+            "profile chat";
+
+        gap: var(--spacing-lg);
+
+        align-items: stretch;
+    }
+
+
+    /* Perfil a la izquierda */
+
+    .profile-panel {
+        grid-area: profile;
+    }
+
+
+    /* Chat a la derecha */
+
+    .chat-panel {
+        grid-area: chat;
+
+        min-height: 560px;
+    }
+
+
+.chat-messages {
+    flex: 1 1 0;
+
+    min-height: 320px;
+    max-height: none;
+
+    overflow-y: auto;
+}
+
+
+    .message-user {
+        max-width: 85%;
+    }
+
+    .message-mentor {
+        max-width: 95%;
+    }
+
+
+    /* Información bursátil */
+
+    .stock-chart {
+        min-height: 240px;
+    }
+
+
+    /* Sección Somos */
+
+    .about-intro {
+        padding: 48px var(--spacing-xl);
+    }
+
+    .about-intro h3 {
+        font-size: 2rem;
+    }
+
+    .about-logo {
+        width: 220px;
+    }
+
+    .values-grid {
+        gap: var(--spacing-lg);
+    }
+
+    .value-card {
+        padding: var(--spacing-lg);
+    }
+
+}
