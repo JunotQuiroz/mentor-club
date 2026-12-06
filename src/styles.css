@@ -303,9 +303,9 @@ select:disabled {
 
 /* Sección seleccionada */
 
-.nav-link.active {
-    background-color: var(--color-primary);
-    color: var(--color-surface);
+.nav-link[aria-current="page"] {
+    background-color: #0274be;
+    color: #ffffff;
 }
 
 /* 12. Dashboard */
@@ -1595,4 +1595,93 @@ select:disabled {
         padding: var(--spacing-lg);
     }
 
+}
+
+/* ========================================
+   20. Control de vistas SPA
+   ======================================== */
+
+#app-content > section[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   MENÚ HAMBURGUESA RESPONSIVE
+======================================== */
+
+/* Respetar el atributo hidden */
+
+#menu-toggle[hidden],
+#sidebar[hidden] {
+    display: none !important;
+}
+
+
+/* Smartphone */
+
+@media (max-width: 767px) {
+
+    .app-header {
+        position: relative;
+    }
+
+    #menu-toggle:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        width: 44px;
+        height: 44px;
+
+        background-color: transparent;
+        color: #626974;
+
+        border: none;
+        border-radius: 8px;
+
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    #menu-toggle:focus-visible {
+        outline: 2px solid #0274be;
+        outline-offset: 2px;
+    }
+
+    #sidebar .nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #sidebar .nav-link {
+        display: block;
+        width: 100%;
+        text-align: left;
+    }
+
+}
+
+/* Estado de las pestañas de asesorías */
+
+#chat-view [data-consultation-tab][aria-pressed="true"] {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+#chat-view [data-consultation-tab][aria-pressed="false"] {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+}
+
+/* Control de visibilidad de los paneles */
+
+#chat-panel[hidden],
+#profile-panel[hidden] {
+    display: none !important;
 }

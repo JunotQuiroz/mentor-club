@@ -13,7 +13,7 @@
 
     <title>Mentor Club</title>
 
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="/src/styles.css">
 </head>
 
 <body>
@@ -22,14 +22,19 @@
 <header id="app-header" class="app-header">
 
     <!-- Botón del menú móvil -->
-    <button id="menu-toggle"
-            class="menu-toggle"
-            type="button"
-            aria-label="Abrir menú de navegación"
-            aria-controls="sidebar"
-            hidden>
-        ☰
-    </button>
+
+<button
+    id="menu-toggle"
+    class="menu-toggle"
+    type="button"
+    aria-label="Abrir menú de navegación"
+    aria-controls="sidebar"
+    aria-expanded="false"
+    hidden
+>
+    ☰
+</button>
+
 
 <!-- Identidad de Mentor Club -->
 <div class="brand">
@@ -190,14 +195,20 @@
         <button type="button"
                 class="tab-button active"
                 data-tab="chat"
-                disabled>
+                disabled
+                data-consultation-tab="chat"
+                aria-controls="chat-panel"
+                aria-pressed="true">
             Chat
         </button>
 
         <button type="button"
                 class="tab-button"
                 data-tab="profile"
-                disabled>
+                disabled
+                data-consultation-tab="profile"
+                aria-controls="profile-panel"
+                aria-pressed="false">
             Perfil
         </button>
 
@@ -644,7 +655,7 @@
     </footer>
 
     <!-- JavaScript principal -->
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="/src/app.js"></script>
 
 </body>
 
