@@ -1,3 +1,4 @@
+import { initChat } from "./chat.js";
 
 // ========================================
 // 1. Elementos principales del DOM
@@ -436,6 +437,8 @@ function initApp() {
         showView("/home");
 
     }
+// Inicializar el chat
+initChat();
 
 }
 
