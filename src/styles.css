@@ -1685,3 +1685,97 @@ select:disabled {
 #profile-panel[hidden] {
     display: none !important;
 }
+
+/* ========================================
+   INDICADOR DE ANÁLISIS DEL MENTOR
+======================================== */
+
+.message-analyzing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+.analyzing-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.analyzing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-text-secondary);
+    animation: mentorAnalyzingDot 1.2s infinite;
+}
+
+.analyzing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.analyzing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes mentorAnalyzingDot {
+
+    0%, 80%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+
+}
+
+/* Accesibilidad: movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .analyzing-dots span {
+        animation: none;
+    }
+
+}
+
+/* ========================================
+   FORMATO MARKDOWN DEL MENTOR
+======================================== */
+
+.message-mentor .message-text p {
+    margin: 0 0 12px;
+}
+
+.message-mentor .message-text strong {
+    font-weight: 700;
+}
+
+.message-mentor .message-text ol,
+.message-mentor .message-text ul {
+    padding-left: 22px;
+    margin: 8px 0 12px;
+}
+
+.message-mentor .message-text li {
+    margin-bottom: 8px;
+}
+
+.message-mentor .message-text h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 12px 0 8px;
+}
+
+.message-mentor .message-text > :last-child {
+    margin-bottom: 0;
+}
+
+.message-mentor .message-text em {
+    font-style: italic;
+}

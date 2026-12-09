@@ -17,5 +17,8 @@
     "url": "https://github.com/JunotQuiroz/mentor-club/issues"
   },
   "homepage": "https://github.com/JunotQuiroz/mentor-club#readme",
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "vercel": "^68.9.0"
+  }
 }

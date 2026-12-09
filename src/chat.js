@@ -50,9 +50,114 @@ function addUserMessage(message) {
     chatMessages.appendChild(messageElement);
 
 }
+
+
+// Aplicar formato de negritas y cursivas
+
+function appendFormattedText(element, text) {
+
+    const parts = text.split(
+        /(\*\*[^*]+\*\*|\*[^*]+\*)/g
+    );
+
+    parts.forEach(part => {
+
+        if (part.startsWith("**") && part.endsWith("**")) {
+
+            const strong = document.createElement("strong");
+
+            strong.textContent = part.slice(2, -2);
+
+            element.appendChild(strong);
+
+        } else if (part.startsWith("*") && part.endsWith("*")) {
+
+            const emphasis = document.createElement("em");
+
+            emphasis.textContent = part.slice(1, -1);
+
+            element.appendChild(emphasis);
+
+        } else {
+
+            element.appendChild(
+                document.createTextNode(part)
+            );
+
+        }
+
+    });
+
+}
+
+
+// Interpretar Markdown básico
+
+function renderMarkdown(container, message) {
+
+    const lines = message.split(/\r?\n/);
+
+    let currentList = null;
+
+    lines.forEach(line => {
+
+        const text = line.trim();
+
+        if (!text) {
+
+    return;
+
+}
+
+        const numbered = text.match(/^\d+\.\s+(.+)/);
+
+        const bullet = text.match(/^[-*]\s+(.+)/);
+
+        if (numbered || bullet) {
+
+            const listType = numbered ? "ol" : "ul";
+
+            if (!currentList ||
+                currentList.tagName.toLowerCase() !== listType) {
+
+                currentList = document.createElement(listType);
+
+                container.appendChild(currentList);
+
+            }
+
+            const item = document.createElement("li");
+
+            appendFormattedText(item, (numbered || bullet)[1]);
+
+            currentList.appendChild(item);
+
+        } else {
+
+            currentList = null;
+
+            const heading = text.match(/^#{1,6}\s+(.+)/);
+
+            const element = document.createElement(
+                heading ? "h4" : "p"
+            );
+
+            appendFormattedText(
+                element,
+                heading ? heading[1] : text
+            );
+
+            container.appendChild(element);
+
+        }
+
+    });
+
+}
+
 // Crear mensaje del mentor
 
-function addMentorMessage(message) {
+function addMentorMessage(message, analyzing = false) {
 
     const messageElement = document.createElement("div");
 
@@ -90,12 +195,42 @@ function addMentorMessage(message) {
 
     // Texto del mensaje
 
-    const messageText = document.createElement("p");
+const messageText = document.createElement(
+    analyzing ? "p" : "div"
+);
 
-    messageText.className = "message-text";
+messageText.className = "message-text";
+
+if (analyzing) {
 
     messageText.textContent = message;
 
+} else {
+
+    renderMarkdown(messageText, message);
+
+}
+// Indicador de análisis del mentor
+
+if (analyzing) {
+
+    messageText.classList.add("message-analyzing");
+    messageText.setAttribute("role", "status");
+
+    const dots = document.createElement("span");
+
+    dots.className = "analyzing-dots";
+    dots.setAttribute("aria-hidden", "true");
+
+    for (let i = 0; i < 3; i++) {
+
+        dots.appendChild(document.createElement("span"));
+
+    }
+
+    messageText.appendChild(dots);
+
+}
 
     // Construir el mensaje
 
@@ -108,6 +243,8 @@ function addMentorMessage(message) {
     messageElement.appendChild(messageContent);
 
     chatMessages.appendChild(messageElement);
+
+    return messageElement;
 
 }
 
@@ -146,46 +283,136 @@ if (normalizedMessage.includes("valido")) {
     return "Interesante. Cuéntame más sobre tu idea y los objetivos que quieres alcanzar.";
 
 }
+// Obtener respuesta real desde Gemini
 
-// 3. Capturar el envío del formulario
+async function getAIResponse(message) {
 
-function handleMessageSubmit(event) {
+    const response = await fetch("/api/functions", {
 
-    event.preventDefault();
+        method: "POST",
 
+        headers: {
+            "Content-Type": "application/json"
+        },
 
-    const message = messageInput.value.trim();
+        body: JSON.stringify({
+            message: message
+        })
 
+    });
 
-    // Validar que el mensaje no esté vacío
+    const data = await response.json();
 
-    if (message === "") {
+    if (!response.ok) {
 
-        return;
+        throw new Error(
+            data.error || "Error al obtener la respuesta"
+        );
 
     }
 
+    return data.reply;
 
-    // Mostrar el mensaje
+}
+
+// 3. Capturar el envío del formulario
+
+// Estado de envío del chat
+
+let isSending = false;
+
+
+async function handleMessageSubmit(event) {
+
+    event.preventDefault();
+
+    // 1. Evitar envíos duplicados
+
+    if (isSending) {
+        return;
+    }
+
+    // 2. Obtener y validar el mensaje
+
+    const message = messageInput.value.trim();
+
+    if (message === "") {
+        return;
+    }
+
+    // 3. Bloquear temporalmente el envío
+
+    isSending = true;
+
+    sendButton.disabled = true;
+
+    messageInput.disabled = true;
+
+    suggestionButtons.forEach(button => {
+        button.disabled = true;
+    });
+
+    // 4. Mostrar inmediatamente el mensaje
 
     addUserMessage(message);
-const response = getSimulatedResponse(message);
 
-addMentorMessage(response);
-
-// Desplazar el historial
-scrollToBottom();
-
-    // Limpiar el formulario
+    // 5. Limpiar el formulario
 
     messageInput.value = "";
 
-    messageInput.focus();
-
-
-    // Desplazar la conversación
+    // 6. Desplazar inmediatamente el historial
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // 7. Indicar que estamos esperando una respuesta
+
+   const analyzingMessage = addMentorMessage("Analizando", true);
+
+scrollToBottom();
+
+    try {
+
+        // 8. Solicitar la respuesta a Gemini
+
+        const response = await getAIResponse(message);
+
+        // 9. Mostrar la respuesta del mentor
+
+        analyzingMessage.remove();
+
+        addMentorMessage(response);
+
+        scrollToBottom();
+
+        } catch (error) {
+
+        analyzingMessage.remove();
+
+        console.error("Error en el chat:", error);
+
+        alert(
+            "No fue posible obtener una respuesta. Inténtalo nuevamente."
+        );
+
+    } finally {
+
+        // 10. Restablecer el formulario
+
+        isSending = false;
+
+        sendButton.disabled = false;
+
+        messageInput.disabled = false;
+
+        sendButton.textContent = "Enviar";
+
+        suggestionButtons.forEach(button => {
+            button.disabled = false;
+        });
+
+        messageInput.focus({ preventScroll: true });
+
+    }
 
 }
 
@@ -241,7 +468,21 @@ export function initChat() {
 
     chatForm.addEventListener("submit", handleMessageSubmit);
 
+// Mostrar el saludo inicial del mentor
 
+if (chatMessages.children.length === 0) {
+
+    addMentorMessage(
+        "Hola, bienvenido a Mentor Club.\n\n" +
+        "Estoy aquí para ayudarte a cuestionar tus ideas, " +
+        "resolver problemas y explorar nuevas oportunidades " +
+        "de negocio mediante el pensamiento de primeros principios.\n\n" +
+        "**¿En qué proyecto estás trabajando actualmente?**"
+    );
+
+    scrollToBottom();
+
+}
     console.log("Chat de Mentor Club iniciado correctamente.");
 
 }

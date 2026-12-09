@@ -1,0 +1,184 @@
+
+/* Mentor Club
+   Integración con Google Gemini AI
+*/
+
+export default async function handler(req, res) {
+
+    // 1. Validar el método HTTP
+
+    if (req.method !== "POST") {
+
+        res.setHeader("Allow", "POST");
+
+        return res.status(405).json({
+            error: "Método no permitido"
+        });
+
+    }
+
+    // 2. Obtener las variables de entorno
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    const model = process.env.GEMINI_MODEL;
+
+    // 3. Validar la configuración
+
+    if (!apiKey || !model) {
+
+        return res.status(500).json({
+            error: "Error de configuración del servidor"
+        });
+
+    }
+
+    // 4. Obtener el mensaje del usuario
+
+    const { message } = req.body || {};
+
+    // 5. Validar el mensaje
+
+    if (typeof message !== "string" || !message.trim()) {
+
+        return res.status(400).json({
+            error: "El mensaje es obligatorio"
+        });
+
+    }
+
+    const userMessage = message.trim();
+
+    if (userMessage.length > 2000) {
+
+        return res.status(400).json({
+            error: "El mensaje es demasiado largo"
+        });
+
+    }
+
+    // 6. Definir la URL de Gemini
+
+    const url =
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+
+    // 7. Definir la personalidad del mentor
+
+    const systemPrompt = `
+        Eres un mentor virtual de Mentor Club,
+        inspirado en la trayectoria empresarial
+        y las ideas públicas de Elon Musk.
+
+        No eres Elon Musk ni lo representas.
+
+        Tu especialidad es la innovación,
+        la tecnología, el emprendimiento
+        y los negocios.
+
+        Responde en español, de manera clara,
+        práctica, analítica y constructiva.
+
+        Propón acciones concretas y cuestiona
+        las ideas cuando sea necesario.
+
+        No inventes experiencias personales
+        ni declaraciones de Elon Musk.
+
+        Utiliza un máximo aproximado
+        de 200 palabras por respuesta.
+    `;
+
+    // 8. Realizar la petición a Gemini
+
+    try {
+
+        const response = await fetch(url, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "x-goog-api-key": apiKey
+            },
+
+            body: JSON.stringify({
+
+                system_instruction: {
+                    parts: [
+                        { text: systemPrompt }
+                    ]
+                },
+
+                contents: [
+                    {
+                        role: "user",
+                        parts: [
+                            { text: userMessage }
+                        ]
+                    }
+                ],
+
+                generationConfig: {
+                    maxOutputTokens: 1024
+                }
+
+            }),
+
+            signal: AbortSignal.timeout(20000)
+
+        });
+
+        // 9. Validar la respuesta de Gemini
+
+        if (!response.ok) {
+
+            console.error(
+                "Error de Gemini:",
+                response.status
+            );
+
+            return res.status(
+                response.status === 429 ? 429 : 502
+            ).json({
+                error: "No fue posible generar una respuesta"
+            });
+
+        }
+
+        // 10. Convertir la respuesta a JSON
+
+        const data = await response.json();
+
+        // 11. Obtener el texto generado
+
+        const reply = data.candidates?.[0]
+            ?.content?.parts
+            ?.filter(part => !part.thought)
+            .map(part => part.text || "")
+            .join("")
+            .trim();
+
+        if (!reply) {
+
+            return res.status(502).json({
+                error: "El mentor no generó una respuesta"
+            });
+
+        }
+
+        // 12. Enviar la respuesta al frontend
+
+        return res.status(200).json({
+            reply: reply
+        });
+
+    } catch (error) {
+
+        console.error("Error de conexión:", error.name);
+
+        return res.status(500).json({
+            error: "Error interno del servidor"
+        });
+
+    }
+
+}
