@@ -283,6 +283,11 @@ if (normalizedMessage.includes("valido")) {
     return "Interesante. Cuéntame más sobre tu idea y los objetivos que quieres alcanzar.";
 
 }
+
+// Historial de conversación
+
+let conversationHistory = [];
+
 // Obtener respuesta real desde Gemini
 
 async function getAIResponse(message) {
@@ -296,7 +301,8 @@ async function getAIResponse(message) {
         },
 
         body: JSON.stringify({
-            message: message
+            message: message,
+            history: conversationHistory
         })
 
     });
@@ -381,6 +387,17 @@ scrollToBottom();
         analyzingMessage.remove();
 
         addMentorMessage(response);
+
+        // Guardar el intercambio en el historial
+
+conversationHistory.push(
+    { role: "user", text: message },
+    { role: "model", text: response.slice(0, 12000) }
+);
+
+// Conservar únicamente los últimos 10 mensajes
+
+conversationHistory = conversationHistory.slice(-10);
 
         scrollToBottom();
 

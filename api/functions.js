@@ -34,7 +34,7 @@ export default async function handler(req, res) {
 
     // 4. Obtener el mensaje del usuario
 
-    const { message } = req.body || {};
+const { message, history = [] } = req.body || {};
 
     // 5. Validar el mensaje
 
@@ -56,7 +56,25 @@ export default async function handler(req, res) {
 
     }
 
-    // 6. Definir la URL de Gemini
+    // Validar el historial de conversación
+
+if (!Array.isArray(history) ||
+    history.length > 10 ||
+    history.length % 2 !== 0 ||
+    !history.every((item, index) =>
+        item?.role === (index % 2 === 0 ? "user" : "model") &&
+        typeof item.text === "string" &&
+        item.text.trim() !== "" &&
+        item.text.length <= (item.role === "user" ? 2000 : 12000)
+    )) {
+
+    return res.status(400).json({
+        error: "Historial de conversación inválido"
+    });
+
+}
+
+// 6. Definir la URL de Gemini
 
     const url =
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -109,13 +127,20 @@ export default async function handler(req, res) {
                 },
 
                 contents: [
-                    {
-                        role: "user",
-                        parts: [
-                            { text: userMessage }
-                        ]
-                    }
-                ],
+
+    ...history.map(item => ({
+        role: item.role,
+        parts: [{ text: item.text }]
+    })),
+
+    {
+        role: "user",
+        parts: [
+            { text: userMessage }
+        ]
+    }
+
+],
 
                 generationConfig: {
                     maxOutputTokens: 1024
