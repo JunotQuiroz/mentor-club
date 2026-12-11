@@ -360,8 +360,14 @@ select:disabled {
 /* Logotipos empresariales */
 
 .company-logos {
+    --company-logo-height: 26px;
+
     display: grid;
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-rows: repeat(2, var(--company-logo-height));
+
     gap: var(--spacing-xs);
 
     align-items: center;
@@ -376,7 +382,8 @@ select:disabled {
 
     width: 100%;
     max-width: 60px;
-    height: 26px;
+
+    height: var(--company-logo-height);
 
     object-fit: contain;
 }
@@ -800,13 +807,13 @@ select:disabled {
     padding: var(--spacing-sm);
 
     background-color: var(--color-secondary);
-    color: var(--color-text);
+    color: var(--color-surface);
 
     border: none;
     border-radius: var(--radius-full);
 
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .send-button:disabled {
@@ -881,11 +888,12 @@ select:disabled {
              var(--spacing-sm);
 
     background-color: var(--color-success);
-    color: var(--color-text);
+    color: var(--color-surface);
 
     border-radius: var(--radius-full);
 
     font-size: 0.75rem;
+    font-weight: 700;
 
     margin: 0;
 }
@@ -921,20 +929,18 @@ select:disabled {
     border-radius: var(--radius-full);
 
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: 700;
 
     background-color: var(--color-secondary);
-    color: var(--color-text);
+    color: var(--color-surface);
 }
 
 .specialty-tag:nth-child(3n + 2) {
     background-color: var(--color-primary);
-    color: var(--color-surface);
 }
 
 .specialty-tag:nth-child(3n) {
     background-color: var(--color-success);
-    color: var(--color-text);
 }
 
 
@@ -1346,9 +1352,9 @@ select:disabled {
         font-size: 0.875rem;
     }
 
-    .company-logo {
-        height: 30px;
-    }
+   .company-logos {
+    --company-logo-height: 30px;
+}
 
 
     /* Panel de asesorías */
@@ -1498,9 +1504,9 @@ select:disabled {
         font-size: 0.875rem;
     }
 
-    .company-logo {
-        height: 32px;
-    }
+    .company-logos {
+    --company-logo-height: 32px;
+}
 
 }
 
@@ -1784,12 +1790,134 @@ select:disabled {
    Encuadre individual de los mentores
    ======================================== */
 
-.mentor-photo[src$="tony-stark.jpg"] {
+/* Encuadre individual de Tony Stark */
+
+.mentor-photo[src$="tony-stark.jpg"],
+.profile-photo[src$="tony-stark.jpg"],
+.message-avatar[src$="tony-stark.jpg"] {
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center 5%;
 }
 
-.mentor-photo[src$="bruce-wayne.jpg"] {
+
+/* Encuadre individual de Bruce Wayne */
+
+.mentor-photo[src$="bruce-wayne.jpg"],
+.profile-photo[src$="bruce-wayne.jpg"],
+.message-avatar[src$="bruce-wayne.jpg"] {
     object-fit: cover;
-    object-position: center top;
+    object-position: 10% 5%;
+}
+
+/* ========================================
+   AJUSTE DE PERFIL SIN INFORMACIÓN BURSÁTIL
+   ======================================== */
+
+@media (min-width: 1280px) {
+
+    .profile-panel:has(.stock-panel[hidden])
+    > .profile-card {
+
+        flex: 1;
+
+    }
+
+}
+
+/* ========================================
+   OPTIMIZACIÓN DE ALTURA DEL CHAT
+   ======================================== */
+
+/* Smartphone - Mobile First */
+
+.chat-panel {
+    height: clamp(360px, calc(100dvh - 250px), 650px);
+    min-height: 0;
+}
+
+.chat-messages {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}
+
+/* Mantener visibles los controles */
+
+.chat-header,
+.suggested-questions,
+.chat-form {
+    flex-shrink: 0;
+}
+
+
+/* Tablet */
+
+@media (min-width: 768px) {
+
+    .chat-panel {
+        height: clamp(380px, calc(100dvh - 250px), 700px);
+        min-height: 0;
+    }
+
+}
+
+
+/* Desktop */
+
+@media (min-width: 1280px) {
+
+    .consultation-layout {
+        height: clamp(420px, calc(100dvh - 240px), 750px);
+
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    .chat-panel {
+        height: 100%;
+        min-height: 0;
+    }
+
+    .profile-panel {
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .profile-card,
+    .stock-panel {
+        flex-shrink: 0;
+    }
+
+}
+
+/* ========================================
+   CAMPO DE ESCRITURA MULTILÍNEA
+   ======================================== */
+
+#message-input {
+    min-height: 64px;
+    max-height: 120px;
+
+    border-radius: 16px;
+
+    font-family: inherit;
+    line-height: 1.5;
+
+    resize: none;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+}
+
+.chat-form {
+    align-items: end;
+}
+
+/* Conservar los saltos de línea del usuario */
+
+.message-user .message-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }

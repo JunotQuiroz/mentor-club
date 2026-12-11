@@ -591,6 +591,28 @@ export function initChat() {
 
     chatForm.addEventListener("submit", handleMessageSubmit);
 
+    // Enviar con Enter y permitir saltos de línea
+
+messageInput.addEventListener("keydown", (event) => {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey &&
+        !event.isComposing
+    ) {
+
+        event.preventDefault();
+
+        if (!isSending) {
+
+            chatForm.requestSubmit();
+
+        }
+
+    }
+
+});
+
 // Mostrar el saludo inicial del mentor
 
 setChatMentor(activeChatMentor);
