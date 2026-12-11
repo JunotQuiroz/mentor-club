@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "Mentor Club - Plataforma de mentores virtuales con inteligencia artificial. Proyecto Integrador M3 - Henry Full Stack.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "repository": {
     "type": "git",
@@ -19,6 +20,7 @@
   "homepage": "https://github.com/JunotQuiroz/mentor-club#readme",
   "private": true,
   "devDependencies": {
-    "vercel": "^68.9.0"
+    "vercel": "^68.9.0",
+    "vitest": "^5.1.2"
   }
 }
