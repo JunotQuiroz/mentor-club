@@ -1,3 +1,11 @@
+import { mentors } from "./mentors.js";
+
+import { getMentorHistory } from "./history.js";
+
+// Mentor activo en la conversación
+
+let activeChatMentor = mentors[0];
+
 // ========================================
 // MENTOR CLUB - CHAT
 // ========================================
@@ -5,6 +13,10 @@
 // 1. Elementos del DOM
 
 const chatMessages = document.getElementById("chat-messages");
+
+ const chatMentorName = document.getElementById(
+    "chat-mentor-name"
+);
 
 const messageInput = document.getElementById("message-input");
 
@@ -168,7 +180,7 @@ function addMentorMessage(message, analyzing = false) {
 
     const messageAvatar = document.createElement("img");
 
-    messageAvatar.src = "../assets/images/mentors/elon-musk.jpg";
+    messageAvatar.src = activeChatMentor.image;
 
     messageAvatar.alt = "";
 
@@ -190,7 +202,8 @@ function addMentorMessage(message, analyzing = false) {
 
     messageAuthor.className = "message-author";
 
-    messageAuthor.textContent = "Elon Musk · Simulación IA";
+    messageAuthor.textContent =
+    `${activeChatMentor.name} · Simulación IA`;
 
 
     // Texto del mensaje
@@ -286,11 +299,9 @@ if (normalizedMessage.includes("valido")) {
 
 // Historial de conversación
 
-let conversationHistory = [];
-
 // Obtener respuesta real desde Gemini
 
-async function getAIResponse(message) {
+async function getAIResponse(message, history, mentorId) {
 
     const response = await fetch("/api/functions", {
 
@@ -302,7 +313,11 @@ async function getAIResponse(message) {
 
         body: JSON.stringify({
             message: message,
-            history: conversationHistory
+            mentorId: mentorId,
+            history: history.slice(-10).map(item => ({
+                role: item.role,
+                text: item.text.slice(0, 12000)
+            }))
         })
 
     });
@@ -350,6 +365,10 @@ async function handleMessageSubmit(event) {
 
     isSending = true;
 
+    const mentorId = activeChatMentor.id;
+
+const history = getMentorHistory(mentorId);
+
     sendButton.disabled = true;
 
     messageInput.disabled = true;
@@ -378,28 +397,32 @@ scrollToBottom();
 
     try {
 
-        // 8. Solicitar la respuesta a Gemini
+    // Solicitar la respuesta a Gemini
 
-        const response = await getAIResponse(message);
-
-        // 9. Mostrar la respuesta del mentor
-
-        analyzingMessage.remove();
-
-        addMentorMessage(response);
-
-        // Guardar el intercambio en el historial
-
-conversationHistory.push(
-    { role: "user", text: message },
-    { role: "model", text: response.slice(0, 12000) }
+    const response = await getAIResponse(
+    message,
+    history,
+    mentorId
 );
 
-// Conservar únicamente los últimos 10 mensajes
+    // Eliminar el indicador de análisis
 
-conversationHistory = conversationHistory.slice(-10);
+    analyzingMessage.remove();
 
-        scrollToBottom();
+    // Guardar el intercambio en el historial correspondiente
+
+    history.push(
+        { role: "user", text: message },
+        { role: "model", text: response }
+    );
+
+    // Actualizar solamente la conversación correspondiente
+
+    if (activeChatMentor.id === mentorId) {
+
+        renderConversation();
+
+    }
 
         } catch (error) {
 
@@ -433,6 +456,33 @@ conversationHistory = conversationHistory.slice(-10);
 
 }
 
+// ========================================
+// Actualizar las preguntas sugeridas
+// ========================================
+
+function updateSuggestions(mentor) {
+
+    suggestionButtons.forEach((button, index) => {
+
+        const suggestion = mentor.suggestions[index];
+
+        if (suggestion === undefined) {
+
+            button.hidden = true;
+
+            return;
+
+        }
+
+        button.hidden = false;
+
+        button.textContent = suggestion;
+
+        button.dataset.suggestion = suggestion;
+
+    });
+
+}
 // Configurar preguntas sugeridas
 
 function setupSuggestions() {
@@ -462,6 +512,63 @@ function scrollToBottom() {
 }
 // 4. Inicialización del chat
 
+// ========================================
+// Configurar el mentor activo del chat
+// ========================================
+
+// Reconstruir la conversación del mentor activo
+
+function renderConversation() {
+
+    const history = getMentorHistory(activeChatMentor.id);
+
+    chatMessages.replaceChildren();
+
+    addMentorMessage(activeChatMentor.greeting);
+
+    history.forEach(item => {
+
+        if (item.role === "user") {
+
+            addUserMessage(item.text);
+
+        } else if (item.role === "model") {
+
+            addMentorMessage(item.text);
+
+        }
+
+    });
+
+    scrollToBottom();
+
+}
+
+
+// Configurar el mentor activo del chat
+
+export function setChatMentor(mentor) {
+
+    if (!mentor) {
+
+        return;
+
+    }
+
+    activeChatMentor = mentor;
+
+    if (chatMentorName) {
+
+        chatMentorName.textContent = mentor.name;
+
+    }
+
+    updateSuggestions(mentor);
+
+    renderConversation();
+
+}
+
 export function initChat() {
 
     if (!chatMessages || !messageInput || !sendButton || !chatForm) {
@@ -471,7 +578,6 @@ export function initChat() {
         return;
 
     }
-
 
     // Habilitar el formulario
 
@@ -487,19 +593,8 @@ export function initChat() {
 
 // Mostrar el saludo inicial del mentor
 
-if (chatMessages.children.length === 0) {
+setChatMentor(activeChatMentor);
 
-    addMentorMessage(
-        "Hola, bienvenido a Mentor Club.\n\n" +
-        "Estoy aquí para ayudarte a cuestionar tus ideas, " +
-        "resolver problemas y explorar nuevas oportunidades " +
-        "de negocio mediante el pensamiento de primeros principios.\n\n" +
-        "**¿En qué proyecto estás trabajando actualmente?**"
-    );
-
-    scrollToBottom();
-
-}
     console.log("Chat de Mentor Club iniciado correctamente.");
 
 }

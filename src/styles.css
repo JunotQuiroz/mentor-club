@@ -1779,3 +1779,17 @@ select:disabled {
 .message-mentor .message-text em {
     font-style: italic;
 }
+
+/* ========================================
+   Encuadre individual de los mentores
+   ======================================== */
+
+.mentor-photo[src$="tony-stark.jpg"] {
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.mentor-photo[src$="bruce-wayne.jpg"] {
+    object-fit: cover;
+    object-position: center top;
+}

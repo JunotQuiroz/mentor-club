@@ -1,4 +1,14 @@
-import { initChat } from "./chat.js";
+import { initChat, setChatMentor } from "./chat.js";
+
+import { renderMentors } from "./dashboard.js";
+
+import { mentors } from "./mentors.js";
+
+import { renderMentorProfile } from "./profile.js";
+
+// Mentor seleccionado actualmente
+
+let selectedMentor = mentors[0];
 
 // ========================================
 // 1. Elementos principales del DOM
@@ -280,25 +290,62 @@ function setupMobileMenu() {
 
 function setupMentorSelection() {
 
-    const mentorButton = document.querySelector(
-        ".mentor-button[data-mentor-id='elon-musk']"
+    // 1. Obtener todos los botones de los mentores
+
+    const mentorButtons = document.querySelectorAll(
+        ".mentor-button[data-mentor-id]"
     );
 
-    // Comprobar que el botón existe
+    // 2. Recorrer todos los botones
 
-    if (!mentorButton) {
-        return;
-    }
+    mentorButtons.forEach(function (button) {
 
-    // Habilitar el botón
+        // 3. Habilitar el botón
 
-    mentorButton.disabled = false;
+        button.disabled = false;
 
-    // Iniciar asesoría al seleccionar el mentor
+        // 4. Detectar la selección del usuario
 
-    mentorButton.addEventListener("click", function () {
+        button.addEventListener("click", function () {
 
-        navigateTo("/chat");
+            // 5. Obtener el ID del mentor
+
+            const mentorId = button.dataset.mentorId;
+
+            // 6. Buscar el mentor seleccionado
+
+            const mentor = mentors.find(function (item) {
+
+                return item.id === mentorId;
+
+            });
+
+            // 7. Validar que el mentor exista
+
+            if (!mentor) {
+
+                return;
+
+            }
+
+            // 8. Actualizar el mentor seleccionado
+
+            selectedMentor = mentor;
+
+            renderMentorProfile(selectedMentor);
+
+            setChatMentor(selectedMentor);
+
+            console.log(
+                "Mentor seleccionado:",
+                selectedMentor.name
+            );
+
+            // 9. Abrir la vista de asesorías
+
+            navigateTo("/chat");
+
+        });
 
     });
 
@@ -417,6 +464,9 @@ function initApp() {
 
     setupNavigation();
     setupMobileMenu();
+
+    renderMentors();
+
     setupMentorSelection();
     setupConsultationTabs();
 
